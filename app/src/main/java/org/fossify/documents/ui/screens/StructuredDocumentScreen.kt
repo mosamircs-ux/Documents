@@ -75,6 +75,7 @@ import org.fossify.commons.helpers.FONT_TYPE_CUSTOM
 import org.fossify.commons.helpers.FONT_TYPE_MONOSPACE
 import org.fossify.commons.helpers.FontHelper
 import org.fossify.documents.R
+import org.fossify.documents.ads.AdaptiveBannerAd
 import org.fossify.documents.data.StructuredDocumentContent
 import org.fossify.documents.viewmodels.StructuredDocumentUiState
 import java.io.File
@@ -126,27 +127,30 @@ internal fun StructuredDocumentScreen(
             )
         }
     ) {
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
                 .background(SimpleTheme.colorScheme.surface)
                 .imePadding(),
         ) {
-            when {
-                uiState.isLoading -> LoadingDocument()
-                uiState.error != null -> StatusDocument(uiState.error, isError = true)
-                uiState.content is StructuredDocumentContent.Web -> WebDocument(
-                    content = uiState.content,
-                    search = search,
-                    onOpenLink = onOpenLink,
-                )
+            Box(modifier = Modifier.weight(1f)) {
+                when {
+                    uiState.isLoading -> LoadingDocument()
+                    uiState.error != null -> StatusDocument(uiState.error, isError = true)
+                    uiState.content is StructuredDocumentContent.Web -> WebDocument(
+                        content = uiState.content,
+                        search = search,
+                        onOpenLink = onOpenLink,
+                    )
 
-                uiState.content is StructuredDocumentContent.Table -> CsvTable(uiState.content)
-                else -> StatusDocument(
-                    text = stringResource(id = R.string.empty_document),
-                    isError = false,
-                )
+                    uiState.content is StructuredDocumentContent.Table -> CsvTable(uiState.content)
+                    else -> StatusDocument(
+                        text = stringResource(id = R.string.empty_document),
+                        isError = false,
+                    )
+                }
             }
+            AdaptiveBannerAd()
         }
     }
 }

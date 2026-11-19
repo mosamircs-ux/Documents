@@ -43,6 +43,7 @@ import com.shockwave.pdfium.PdfPasswordException
 import kotlinx.coroutines.delay
 import org.fossify.commons.compose.theme.SimpleTheme
 import org.fossify.documents.R
+import org.fossify.documents.ads.AdaptiveBannerAd
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
@@ -220,19 +221,24 @@ internal fun PdfDocumentScreen(
         }
 
         AnimatedVisibility(
-            visible = controlsVisible && pageCount > 0 && !searchKeyboardVisible,
+            visible = controlsVisible && !searchKeyboardVisible,
             enter = fadeIn() + slideInVertically(initialOffsetY = { it / 2 }),
             exit = fadeOut() + slideOutVertically(targetOffsetY = { it / 2 }),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .onSizeChanged { navigationHeight = with(density) { it.height.toDp() } },
         ) {
-            PdfNavigationControls(
-                view = pdfView,
-                currentPage = currentPage,
-                pageCount = pageCount,
-                onGoToPage = { showGoToPage = true },
-            )
+            Column(modifier = Modifier.fillMaxWidth()) {
+                if (pageCount > 0) {
+                    PdfNavigationControls(
+                        view = pdfView,
+                        currentPage = currentPage,
+                        pageCount = pageCount,
+                        onGoToPage = { showGoToPage = true },
+                    )
+                }
+                AdaptiveBannerAd()
+            }
         }
     }
 

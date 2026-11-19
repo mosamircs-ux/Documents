@@ -1,10 +1,12 @@
 package org.fossify.documents.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,6 +32,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -38,6 +42,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.fossify.commons.compose.theme.SimpleTheme
 import org.fossify.documents.R
+import org.fossify.documents.ui.theme.LocalDocPulseColors
 
 @Composable
 internal fun EmptyDocumentsState(
@@ -101,23 +106,34 @@ internal fun DocumentsEmptyState(
     message: String,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
+    val palette = LocalDocPulseColors.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 32.dp, vertical = 44.dp),
+            .padding(horizontal = 32.dp, vertical = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Surface(
-            modifier = Modifier.size(84.dp),
-            shape = RoundedCornerShape(24.dp),
-            color = SimpleTheme.colorScheme.primary.copy(alpha = primaryTintAlpha()),
-            contentColor = SimpleTheme.colorScheme.primary,
+            modifier = Modifier.size(86.dp),
+            shape = RoundedCornerShape(26.dp),
+            color = Color.Transparent,
+            contentColor = Color.White,
         ) {
-            Box(contentAlignment = Alignment.Center) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        brush = Brush.linearGradient(
+                            colors = listOf(palette.headerStart, palette.headerEnd),
+                        ),
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    modifier = Modifier.size(42.dp),
+                    modifier = Modifier.size(40.dp),
+                    tint = Color(0xFF5EEAD4),
                 )
             }
         }

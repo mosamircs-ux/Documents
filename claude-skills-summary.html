@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ملخص Claude Code Skills</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  body { font-family: "Segoe UI", "Tahoma", "Arial", sans-serif; color: #1f2430; font-size: 12.5px; line-height: 1.7; }
+  h1 { font-size: 26px; margin: 0 0 4px; color: #b4532a; }
+  .sub { color: #666; margin-bottom: 18px; }
+  h2 { font-size: 17px; color: #fff; background: #b4532a; padding: 6px 12px; border-radius: 6px; margin: 22px 0 8px; page-break-after: avoid; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 6px; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid #d9d4cc; padding: 6px 9px; text-align: right; vertical-align: top; }
+  th { background: #f3ece4; }
+  td:first-child { white-space: nowrap; font-family: Consolas, monospace; direction: ltr; text-align: left; color: #8a3a16; font-weight: 600; }
+  .note { background: #fdf6ec; border-right: 4px solid #b4532a; padding: 8px 12px; margin: 10px 0; border-radius: 4px; }
+  code { font-family: Consolas, monospace; direction: ltr; unicode-bidi: embed; background: #f1f1f1; padding: 0 4px; border-radius: 3px; }
+  ul { margin: 4px 0; padding-right: 20px; }
+</style>
+</head>
+<body>
+
+<h1>ملخص Claude Code Skills</h1>
+<div class="sub">37 skill جديدة اتثبتت في <code>~/.claude/skills</code> (على مستوى المستخدم، شغالة في كل المشاريع). اعمل restart لـ Claude Code عشان تظهر.</div>
+
+<div class="note"><b>اللي ما اتثبتش:</b> أوامر <code>/plugin install</code> أوامر تفاعلية، فبدلها اتثبّت superpowers عن طريق <code>npx skills</code>. أما <code>code-review</code> فهو موجود أصلًا كـ <code>/code-review</code>. ممكن تشغّل <code>/plugin install superpowers@claude-plugins-official</code> بنفسك لو عايز نسخة الـ plugin الرسمية.</div>
+<div class="note"><b>ملاحظة أمان:</b> الـ skills بتشتغل بصلاحيات الـ agent الكاملة. الـ Anthropic وVercel معروفين، لكن <code>superdesign</code> من طرف تالت، فراجعه لو حابب.</div>
+
+<h2>1. Superpowers (منهجية الهندسة)</h2>
+<table>
+<tr><th>Skill</th><th>بتستفيد منه إزاي</th></tr>
+<tr><td>brainstorming</td><td>قبل أي feature جديدة، Claude يسألك ويوضّح المطلوب بدل ما يكتب كود على التخمين</td></tr>
+<tr><td>writing-plans</td><td>يحوّل المتطلبات لخطة تنفيذ خطوة بخطوة قبل أي كود</td></tr>
+<tr><td>executing-plans / subagent-driven-development</td><td>ينفّذ الخطة، إما بنفسه أو بتوزيع المهام على agents فرعية</td></tr>
+<tr><td>dispatching-parallel-agents</td><td>لو عندك مهمتين مستقلتين أو أكتر، يشغّلهم بالتوازي</td></tr>
+<tr><td>test-driven-development</td><td>يكتب الاختبار الأول وبعدين الكود، فتقل الأخطاء</td></tr>
+<tr><td>systematic-debugging</td><td>يدوّر على السبب الجذري قبل ما يقترح حل، بدل التجريب العشوائي</td></tr>
+<tr><td>verification-before-completion</td><td>ما يقولش "خلصت" إلا بعد ما يشغّل الاختبارات ويشوف النتيجة</td></tr>
+<tr><td>using-git-worktrees</td><td>يعزل الشغل في worktree منفصل فما يبوّظش فرعك الحالي</td></tr>
+<tr><td>requesting-code-review / receiving-code-review</td><td>يطلب مراجعة قبل الدمج، ويتعامل مع الملاحظات بتحقق مش بقبول أعمى</td></tr>
+<tr><td>finishing-a-development-branch</td><td>بعد ما الشغل يخلص، يساعدك تختار تدمج أو تعمل PR أو تنضّف</td></tr>
+<tr><td>writing-skills / using-superpowers / diagnosing-superpowers</td><td>إنشاء skills جديدة، وتوجيه Claude لاستخدامها، وتشخيص الجلسات اللي ماشية غلط</td></tr>
+</table>
+
+<h2>2. Frontend وUI/UX</h2>
+<table>
+<tr><th>Skill</th><th>الفايدة</th></tr>
+<tr><td>frontend-design</td><td>يختار اتجاه جمالي وخطوط وألوان مميزة بدل الشكل الجاهز المكرر</td></tr>
+<tr><td>superdesign</td><td>يصمم صفحات وslides وجرافيكس على canvas ويقارن بين نماذج مختلفة</td></tr>
+<tr><td>vercel-react-best-practices</td><td>قواعد أداء React وNext.js من Vercel</td></tr>
+<tr><td>vercel-composition-patterns</td><td>تصميم components مرنة بدون كثرة boolean props</td></tr>
+<tr><td>vercel-react-native-skills</td><td>أفضل ممارسات React Native وExpo</td></tr>
+<tr><td>vercel-react-view-transitions</td><td>انتقالات وأنيميشن سلسة بين الصفحات</td></tr>
+<tr><td>web-design-guidelines</td><td>مراجعة واجهتك على accessibility وUX</td></tr>
+<tr><td>writing-guidelines</td><td>مراجعة جودة النص والتوثيق</td></tr>
+<tr><td>web-artifacts-builder</td><td>مشاريع React وTailwind وshadcn/ui معمولة كـ artifact واحد</td></tr>
+<tr><td>theme-factory</td><td>10 themes جاهزة (ألوان وخطوط) للـ slides والمستندات والصفحات</td></tr>
+</table>
+
+<h2>3. Vercel (نشر وتحسين)</h2>
+<ul>
+<li><code>deploy-to-vercel</code>: ينشر موقعك على Vercel.</li>
+<li><code>vercel-cli-with-tokens</code>: نشر وإدارة Vercel بـ token بدل تسجيل الدخول التفاعلي.</li>
+<li><code>vercel-optimize</code>: يحلل التكلفة والأداء على Vercel ويدّيك توصيات.</li>
+</ul>
+
+<h2>4. المستندات والميديا والأتمتة</h2>
+<ul>
+<li><code>pdf</code>: قراءة ودمج وتقسيم وتعبئة نماذج وOCR.</li>
+<li><code>docx</code>: Word بتنسيق احترافي وتتبع تعديلات وقوالب.</li>
+<li><code>pptx</code>: عروض تقديمية وتعديلها.</li>
+<li><code>xlsx</code>: جداول Excel وCSV وتنظيف البيانات.</li>
+<li><code>canvas-design</code>: بوسترات وفن بصري بصيغة PNG أو PDF.</li>
+<li><code>brand-guidelines</code>: تطبيق هوية Anthropic البصرية.</li>
+</ul>
+
+<h2>5. أدوات المطوّر</h2>
+<ul>
+<li><code>skill-creator</code>: تبني skills خاصة بيك وتختبر أداءها.</li>
+<li><code>mcp-builder</code>: تبني MCP servers بـ Python أو TypeScript.</li>
+<li><code>webapp-testing</code>: اختبار تطبيقات الويب المحلية بـ Playwright (screenshots وlogs).</li>
+</ul>
+
+<h2>استخدام عملي</h2>
+<ul>
+<li>قبل ميزة جديدة: <code>brainstorming</code> ثم <code>writing-plans</code> ثم <code>test-driven-development</code>.</li>
+<li>لو في bug: <code>systematic-debugging</code>.</li>
+<li>قبل الـ PR: <code>verification-before-completion</code> ثم <code>requesting-code-review</code>.</li>
+<li>لتصميم واجهة: <code>frontend-design</code> ثم <code>web-design-guidelines</code> للمراجعة.</li>
+</ul>
+<div class="note">في مشروع Android (Fossify Documents) skills الـ Vercel والـ React مش هتفيد. اللي هيفيد هناك Superpowers (خصوصًا debugging وTDD وworktrees) وكمان <code>pdf</code> و<code>docx</code>.</div>
+
+</body>
+</html>

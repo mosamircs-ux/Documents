@@ -34,6 +34,7 @@ import org.fossify.commons.compose.theme.SimpleTheme
 import org.fossify.documents.R
 import org.fossify.documents.models.DocumentEntry
 import org.fossify.documents.models.DocumentFolder
+import org.fossify.documents.ui.theme.LocalDocPulseColors
 
 @Composable
 internal fun DocumentGridCard(
@@ -43,11 +44,12 @@ internal fun DocumentGridCard(
     actions: DocumentRowActions,
     modifier: Modifier = Modifier,
 ) {
+    val palette = LocalDocPulseColors.current
     val containerColor by animateColorAsState(
         targetValue = if (selected) {
             SimpleTheme.colorScheme.primary.copy(alpha = primaryTintAlpha())
         } else {
-            SimpleTheme.colorScheme.surface
+            palette.cardContainer
         },
         animationSpec = tween(durationMillis = 180),
         label = "DocumentGridSelectionColor",
@@ -56,12 +58,12 @@ internal fun DocumentGridCard(
         targetValue = if (selected) {
             SimpleTheme.colorScheme.primary
         } else {
-            SimpleTheme.colorScheme.onSurface.copy(alpha = 0.14f)
+            palette.cardBorder
         },
         animationSpec = tween(durationMillis = 180),
         label = "DocumentGridSelectionBorder",
     )
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(16.dp)
 
     OutlinedCard(
         modifier = modifier
@@ -103,11 +105,12 @@ internal fun FolderGridCard(
     onLongClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
+    val palette = LocalDocPulseColors.current
     val containerColor by animateColorAsState(
         targetValue = if (selected) {
             SimpleTheme.colorScheme.primary.copy(alpha = primaryTintAlpha())
         } else {
-            SimpleTheme.colorScheme.surface
+            palette.cardContainer
         },
         animationSpec = tween(durationMillis = 180),
         label = "FolderGridSelectionColor",
@@ -116,7 +119,7 @@ internal fun FolderGridCard(
         targetValue = if (selected) {
             SimpleTheme.colorScheme.primary
         } else {
-            SimpleTheme.colorScheme.onSurface.copy(alpha = 0.14f)
+            palette.cardBorder
         },
         animationSpec = tween(durationMillis = 180),
         label = "FolderGridSelectionBorder",
@@ -126,7 +129,7 @@ internal fun FolderGridCard(
         modifier = modifier
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .semantics { this.selected = selected },
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.outlinedCardColors(containerColor = containerColor),
         border = BorderStroke(width = 1.dp, color = borderColor),
     ) {

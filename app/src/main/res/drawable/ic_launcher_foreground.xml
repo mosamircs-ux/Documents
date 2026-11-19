@@ -1,10 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="512"
     android:viewportHeight="512">
-  <path
-      android:pathData="m227.2,313.6h57.6q4.08,0 6.84,-2.76 2.76,-2.76 2.76,-6.84 0,-4.08 -2.76,-6.84 -2.76,-2.76 -6.84,-2.76h-57.6q-4.08,0 -6.84,2.76 -2.76,2.76 -2.76,6.84 0,4.08 2.76,6.84 2.76,2.76 6.84,2.76zM227.2,275.2h57.6q4.08,0 6.84,-2.76 2.76,-2.76 2.76,-6.84 0,-4.08 -2.76,-6.84Q288.88,256 284.8,256h-57.6q-4.08,0 -6.84,2.76 -2.76,2.76 -2.76,6.84 0,4.08 2.76,6.84 2.76,2.76 6.84,2.76zM198.4,352q-7.92,0 -13.56,-5.64 -5.64,-5.64 -5.64,-13.56L179.2,179.2q0,-7.92 5.64,-13.56 5.64,-5.64 13.56,-5.64h68.88q3.84,0 7.32,1.44 3.48,1.44 6.12,4.08l46.56,46.56q2.64,2.64 4.08,6.12 1.44,3.48 1.44,7.32L332.8,332.8q0,7.92 -5.64,13.56 -5.64,5.64 -13.56,5.64zM265.6,217.6q0,4.08 2.76,6.84 2.76,2.76 6.84,2.76h38.4l-48,-48z"
-      android:strokeWidth="0.24"
-      android:fillColor="#ffffff"/>
+    <!-- Folded white document sheet centered inside the adaptive icon safe zone -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M188,136 L292,136 L346,190 L346,360 C346,371 337,380 326,380 L188,380 C177,380 168,371 168,360 L168,156 C168,145 177,136 188,136 Z" />
+    <!-- Subtle folded corner crease -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M292,136 L292,174 C292,183 299,190 308,190 L346,190 Z" />
+    <!-- Sleek indigo/slate document text lines above pulse -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M196,184 L274,184 C278,184 281,187 281,191 C281,195 278,198 274,198 L196,198 C192,198 189,195 189,191 C189,187 192,184 196,184 Z" />
+    <path
+        android:fillColor="#334155"
+        android:pathData="M196,214 L240,214 C244,214 247,217 247,221 C247,225 244,228 240,228 L196,228 C192,228 189,225 189,221 C189,217 192,214 196,214 Z" />
+    <!-- Sleek document text lines below pulse -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M196,304 L246,304 C250,304 253,307 253,311 C253,315 250,318 246,318 L196,318 C192,318 189,315 189,311 C189,307 192,304 196,304 Z" />
+    <path
+        android:fillColor="#334155"
+        android:pathData="M196,334 L296,334 C300,334 303,337 303,341 C303,345 300,348 296,348 L196,348 C192,348 189,345 189,341 C189,337 192,334 196,334 Z" />
+    <!-- Vibrant Teal DocPulse waveform -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M188,266 L216,266 L230,242 L244,282 L262,216 L282,308 L298,266 L326,266"
+        android:strokeColor="#14B8A6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="16" />
 </vector>

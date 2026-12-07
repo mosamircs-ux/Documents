@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Documents</string>
+    <string name="app_launcher_name">DocPulse</string>
+    <string name="docpulse_tagline">Fast offline document reader &amp; editor</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_mode">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="quick_open_file">Open file</string>
+    <string name="quick_folders">Folders</string>
+    <string name="quick_new_note">New note</string>
+    <string name="quick_new_md">Markdown</string>
+    <string name="about_supported_formats_title">Supported Formats</string>
+    <string name="about_supported_formats_body">Read PDF, DOCX, HTML, and CSV files, and create or edit plain text, Markdown, and CSV documents directly on your device.</string>
+    <string name="about_license_title">Open-Source License (GPLv3)</string>
+    <string name="about_license_body">DocPulse is a rebranded derivative based on Fossify Documents, distributed under the GNU General Public License v3.0. Powered by android-pdfview, java-mammoth, CommonMark, Jsoup, and Apache Commons CSV.</string>
+    <string name="about_version_label">Version %1$s</string>
+    <string name="about_package_label">Package: %1$s</string>
     <string name="adjust_search_or_filters">Try a different search or filter.</string>
     <string name="all_documents">All documents</string>
     <string name="clear_recent_documents">Clear recents</string>
@@ -70,7 +86,7 @@
     <string name="recent">Recent</string>
     <string name="read_only">Read-only</string>
     <string name="remember_pdf_page">Remember PDF page</string>
-    <string name="remove_from_documents">Remove from Documents</string>
+    <string name="remove_from_documents">Remove from DocPulse</string>
     <string name="retry">Retry</string>
     <string name="some_documents_no_longer_available">Some selected documents are no longer available.</string>
     <string name="saved">Saved</string>

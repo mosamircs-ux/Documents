@@ -62,6 +62,7 @@ import org.fossify.commons.compose.lists.topAppBarInsets
 import org.fossify.commons.compose.lists.topAppBarPaddings
 import org.fossify.commons.compose.theme.SimpleTheme
 import org.fossify.documents.R
+import org.fossify.documents.ads.AdaptiveBannerAd
 import org.fossify.documents.viewmodels.TextDocumentUiState
 import kotlin.math.roundToInt
 
@@ -170,16 +171,21 @@ internal fun TextDocumentScreen(
             )
         }
     ) {
-        TextDocumentContent(
-            uiState = uiState,
-            editorState = editorState,
-            onOpenForEditing = onOpenForEditing,
-            onPreviewChange = onPreviewChange,
-            searchMatches = searchMatches,
-            currentSearchIndex = normalizedSearchIndex,
-            textZoom = textZoom,
-            onTextZoomChange = onTextZoomChange,
-        )
+        Column(modifier = Modifier.fillMaxSize()) {
+            Box(modifier = Modifier.weight(1f)) {
+                TextDocumentContent(
+                    uiState = uiState,
+                    editorState = editorState,
+                    onOpenForEditing = onOpenForEditing,
+                    onPreviewChange = onPreviewChange,
+                    searchMatches = searchMatches,
+                    currentSearchIndex = normalizedSearchIndex,
+                    textZoom = textZoom,
+                    onTextZoomChange = onTextZoomChange,
+                )
+            }
+            AdaptiveBannerAd()
+        }
     }
 }
 

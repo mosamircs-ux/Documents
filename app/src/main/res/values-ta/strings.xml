@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">ஆவணங்கள்</string>
+    <string name="app_launcher_name">DocPulse</string>
     <string name="adjust_search_or_filters">வேறு தேடல் அல்லது வடிப்பானைப் பயன்படுத்தவும்.</string>
     <string name="all_documents">அனைத்து ஆவணங்களும்</string>
     <string name="clear_recent_documents">சமீபத்தியவற்றை அழி</string>

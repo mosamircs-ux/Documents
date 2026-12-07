@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.automirrored.filled.Sort
@@ -51,28 +52,26 @@ import org.fossify.commons.compose.theme.SimpleTheme
 import org.fossify.documents.R
 import org.fossify.documents.models.DocumentFilter
 import org.fossify.documents.models.DocumentSort
+import org.fossify.documents.ui.theme.LocalDocPulseColors
 
 @Composable
 internal fun DocumentSearchSurface(
     query: String,
-    hasDocuments: Boolean,
-    selectedSort: DocumentSort,
     actions: DocumentsMainActions,
 ) {
+    val palette = LocalDocPulseColors.current
     val contentColor = SimpleTheme.colorScheme.onSurface
-    val containerColor = SimpleTheme.colorScheme.primary.copy(
-        alpha = if (isDocumentsDarkTheme()) SEARCH_CONTAINER_DARK_ALPHA else SEARCH_CONTAINER_LIGHT_ALPHA
-    )
+    val containerColor = palette.cardContainer
     val inputFieldColors = SearchBarDefaults.inputFieldColors(
         focusedTextColor = contentColor,
         unfocusedTextColor = contentColor,
-        cursorColor = SimpleTheme.colorScheme.primary,
-        focusedLeadingIconColor = contentColor,
-        unfocusedLeadingIconColor = contentColor,
+        cursorColor = palette.tealAccent,
+        focusedLeadingIconColor = palette.tealAccent,
+        unfocusedLeadingIconColor = palette.subtleText,
         focusedTrailingIconColor = contentColor,
         unfocusedTrailingIconColor = contentColor,
-        focusedPlaceholderColor = contentColor.copy(alpha = 0.56f),
-        unfocusedPlaceholderColor = contentColor.copy(alpha = 0.56f),
+        focusedPlaceholderColor = palette.subtleText,
+        unfocusedPlaceholderColor = palette.subtleText,
         focusedContainerColor = Color.Transparent,
         unfocusedContainerColor = Color.Transparent,
     )
@@ -86,11 +85,12 @@ internal fun DocumentSearchSurface(
         onActiveChange = {},
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+        shape = RoundedCornerShape(24.dp),
         placeholder = {
             Text(
                 text = stringResource(id = R.string.search_documents),
-                style = SimpleTheme.typography.titleMedium,
+                style = SimpleTheme.typography.bodyLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -102,52 +102,27 @@ internal fun DocumentSearchSurface(
             )
         },
         trailingIcon = {
-            SearchBarActions(
-                query = query,
-                hasDocuments = hasDocuments,
-                selectedSort = selectedSort,
-                actions = actions,
-            )
+            if (query.isNotBlank()) {
+                IconButton(onClick = { actions.onQueryChange("") }) {
+                    Icon(
+                        imageVector = Icons.Filled.Close,
+                        contentDescription = stringResource(id = R.string.clear_search),
+                    )
+                }
+            }
         },
         colors = SearchBarDefaults.colors(
             containerColor = containerColor,
             inputFieldColors = inputFieldColors,
         ),
-        tonalElevation = 0.dp,
+        tonalElevation = 1.dp,
         shadowElevation = 0.dp,
         windowInsets = WindowInsets(0, 0, 0, 0),
     ) {}
 }
 
 @Composable
-private fun SearchBarActions(
-    query: String,
-    hasDocuments: Boolean,
-    selectedSort: DocumentSort,
-    actions: DocumentsMainActions,
-) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        if (query.isNotBlank()) {
-            IconButton(onClick = { actions.onQueryChange("") }) {
-                Icon(
-                    imageVector = Icons.Filled.Close,
-                    contentDescription = stringResource(id = R.string.clear_search),
-                )
-            }
-        }
-        HomeSortMenu(
-            selectedSort = selectedSort,
-            onSortSelect = actions.onSortSelected,
-        )
-        DocumentsOverflowMenu(
-            hasDocuments = hasDocuments,
-            actions = actions,
-        )
-    }
-}
-
-@Composable
-private fun HomeSortMenu(
+internal fun HomeSortMenu(
     selectedSort: DocumentSort,
     onSortSelect: (DocumentSort) -> Unit,
 ) {
@@ -256,14 +231,12 @@ internal fun DocumentFilterChips(
                     FilterChipIcon(filter = filter, selected = selected)
                 },
                 colors = FilterChipDefaults.filterChipColors(
-                    containerColor = SimpleTheme.colorScheme.surface,
+                    containerColor = LocalDocPulseColors.current.cardContainer,
                     labelColor = SimpleTheme.colorScheme.onSurface,
                     iconColor = SimpleTheme.colorScheme.onSurface,
-                    selectedContainerColor = SimpleTheme.colorScheme.primary.copy(
-                        alpha = if (isDocumentsDarkTheme()) 0.28f else 0.14f
-                    ),
-                    selectedLabelColor = SimpleTheme.colorScheme.onSurface,
-                    selectedLeadingIconColor = SimpleTheme.colorScheme.onSurface,
+                    selectedContainerColor = SimpleTheme.colorScheme.primaryContainer,
+                    selectedLabelColor = SimpleTheme.colorScheme.onPrimaryContainer,
+                    selectedLeadingIconColor = SimpleTheme.colorScheme.onPrimaryContainer,
                 ),
             )
         }
@@ -371,6 +344,3 @@ internal fun filterChipOrder(): List<DocumentFilter> {
         DocumentFilter.HTML,
     )
 }
-
-private const val SEARCH_CONTAINER_LIGHT_ALPHA = 0.16f
-private const val SEARCH_CONTAINER_DARK_ALPHA = 0.26f

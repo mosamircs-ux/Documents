@@ -26,13 +26,21 @@ fun hasSigningVars(): Boolean {
 val baseVersionCode = project.property("VERSION_CODE").toString().toInt()
 val abiCodes = mapOf("armeabi-v7a" to 1, "arm64-v8a" to 2, "x86" to 3, "x86_64" to 4)
 val abiSplits = providers.gradleProperty("ABI_SPLITS").map(String::toBoolean).getOrElse(false)
+val debugAdMobAppId = "ca-app-pub-3940256099942544~3347511713"
+val debugAdMobBannerUnitId = "ca-app-pub-3940256099942544/9214589741"
+val releaseAdMobAppId = providers.environmentVariable("ADMOB_APP_ID").orNull
+    ?: providers.gradleProperty("ADMOB_APP_ID").orNull
+    ?: debugAdMobAppId
+val releaseAdMobBannerUnitId = providers.environmentVariable("ADMOB_BANNER_AD_UNIT_ID").orNull
+    ?: providers.gradleProperty("ADMOB_BANNER_AD_UNIT_ID").orNull
+    ?: debugAdMobBannerUnitId
 
 base {
-    archivesName = "documents-$baseVersionCode"
+    archivesName = "docpulse-$baseVersionCode"
 }
 
 android {
-    namespace = project.property("APP_ID").toString()
+    namespace = "org.fossify.documents"
     compileSdk = project.libs.versions.app.build.compileSDKVersion.get().toInt()
 
     defaultConfig {
@@ -41,6 +49,8 @@ android {
         targetSdk = project.libs.versions.app.build.targetSDK.get().toInt()
         versionName = project.property("VERSION_NAME").toString()
         versionCode = baseVersionCode
+        manifestPlaceholders["ADMOB_APP_ID"] = debugAdMobAppId
+        buildConfigField("String", "ADMOB_BANNER_AD_UNIT_ID", "\"$debugAdMobBannerUnitId\"")
     }
 
     signingConfigs {
@@ -77,10 +87,14 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
+            manifestPlaceholders["ADMOB_APP_ID"] = debugAdMobAppId
+            buildConfigField("String", "ADMOB_BANNER_AD_UNIT_ID", "\"$debugAdMobBannerUnitId\"")
         }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            manifestPlaceholders["ADMOB_APP_ID"] = releaseAdMobAppId
+            buildConfigField("String", "ADMOB_BANNER_AD_UNIT_ID", "\"$releaseAdMobBannerUnitId\"")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -153,7 +167,7 @@ if (abiSplits) {
                 val unsignedSuffix =
                     if (output.outputFileName.get().endsWith("-unsigned.apk")) "-unsigned" else ""
                 output.versionCode.set(versionCode)
-                output.outputFileName.set("documents-$versionCode-foss${abiSuffix}-release${unsignedSuffix}.apk")
+                output.outputFileName.set("docpulse-$versionCode-foss${abiSuffix}-release${unsignedSuffix}.apk")
             }
         }
     }
@@ -174,6 +188,7 @@ dependencies {
     implementation(libs.bundles.lifecycle)
     implementation(libs.bundles.markdown)
     implementation(libs.bundles.compose)
+    implementation(libs.play.services.ads)
     debugImplementation(libs.bundles.compose.preview)
     detektPlugins(libs.compose.detekt)
     testImplementation(libs.junit)

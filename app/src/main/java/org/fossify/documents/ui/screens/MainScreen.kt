@@ -2,7 +2,7 @@ package org.fossify.documents.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.fossify.commons.compose.theme.SimpleTheme
+import org.fossify.documents.ads.AdaptiveBannerAd
 import org.fossify.documents.models.DocumentSort
 import org.fossify.documents.viewmodels.DocumentsHomeSection
 import org.fossify.documents.viewmodels.DocumentsUiState
@@ -101,16 +102,22 @@ private fun DocumentsScaffold(
                 }
 
                 else -> {
-                    Box(modifier = Modifier.windowInsetsPadding(TopAppBarDefaults.windowInsets)) {
-                        DocumentSearchSurface(
-                            query = uiState.query,
+                    Column(modifier = Modifier.windowInsetsPadding(TopAppBarDefaults.windowInsets)) {
+                        DocPulseBrandBar(
                             hasDocuments = uiState.hasRecentDocuments,
                             selectedSort = uiState.selectedSort,
+                            actions = actions,
+                        )
+                        DocumentSearchSurface(
+                            query = uiState.query,
                             actions = actions,
                         )
                     }
                 }
             }
+        },
+        bottomBar = {
+            AdaptiveBannerAd()
         },
         floatingActionButton = {
             if (!uiState.hasSelection) {
@@ -150,6 +157,11 @@ private fun LazyListScope.homeScreenItems(
     uiState: DocumentsUiState,
     actions: DocumentsMainActions,
 ) {
+    if (uiState.query.isBlank() && uiState.selectedFilters.isEmpty()) {
+        item(key = "quick_actions") {
+            DocPulseQuickActionsRow(actions = actions)
+        }
+    }
     if (uiState.showsFilterChips) {
         item(key = "filters") {
             DocumentFilterChips(

@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Dokument</string>
+    <string name="app_launcher_name">DocPulse</string>
     <string name="adjust_search_or_filters">Prova en annan sökning eller ett annat filter.</string>
     <string name="all_documents">Alla dokument</string>
     <string name="clear_recent_documents">Rensa senaste</string>

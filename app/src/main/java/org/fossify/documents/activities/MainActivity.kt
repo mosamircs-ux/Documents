@@ -12,22 +12,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.fossify.commons.activities.BaseComposeActivity
 import org.fossify.commons.compose.extensions.appLaunchedCompose
 import org.fossify.commons.compose.extensions.enableEdgeToEdgeSimple
-import org.fossify.commons.extensions.checkAppIconColor
 import org.fossify.commons.extensions.getFilenameFromUri
 import org.fossify.commons.extensions.getMimeTypeFromUri
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.helpers.LICENSE_COMMONMARK
-import org.fossify.commons.helpers.LICENSE_COMMONS_CSV
-import org.fossify.commons.helpers.LICENSE_JSOUP
-import org.fossify.commons.helpers.LICENSE_MAMMOTH
-import org.fossify.commons.helpers.LICENSE_PDF_VIEWER
-import org.fossify.commons.models.FAQItem
 import org.fossify.documents.BuildConfig
 import org.fossify.documents.R
+import org.fossify.documents.ads.AdMobManager
 import org.fossify.documents.extensions.shareDocuments
-import org.fossify.documents.extensions.startAboutActivity
 import org.fossify.documents.models.DocumentEntry
 import org.fossify.documents.models.DocumentKind
 import org.fossify.documents.ui.screens.DocumentsMainActions
@@ -86,8 +79,8 @@ class MainActivity : BaseComposeActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        AdMobManager.initialize(applicationContext)
         appLaunchedCompose(appId = BuildConfig.APPLICATION_ID)
-        checkAppIconColor()
         enableEdgeToEdgeSimple()
         setContent {
             DocumentsAppThemeSurface {
@@ -254,37 +247,8 @@ class MainActivity : BaseComposeActivity() {
     }
 
     private fun launchAbout() {
-        val licenses =
-            LICENSE_PDF_VIEWER or
-                LICENSE_MAMMOTH or
-                LICENSE_COMMONMARK or
-                LICENSE_JSOUP or
-                LICENSE_COMMONS_CSV
-        val faqItems = ArrayList<FAQItem>()
-        if (resources.getBoolean(org.fossify.commons.R.bool.is_google_play_build)) {
-            faqItems.add(
-                FAQItem(
-                    title = org.fossify.commons.R.string.faq_2_title_commons,
-                    text = org.fossify.commons.R.string.faq_2_text_commons
-                )
-            )
-            faqItems.add(
-                FAQItem(
-                    title = org.fossify.commons.R.string.faq_6_title_commons,
-                    text = org.fossify.commons.R.string.faq_6_text_commons
-                )
-            )
-        }
-
-        startAboutActivity(
-            appNameId = R.string.app_name,
-            licenseMask = licenses,
-            versionName = BuildConfig.VERSION_NAME,
-            packageName = packageName,
-            repositoryName = "Documents",
-            faqItems = faqItems,
-            showFAQBeforeMail = false
-        )
+        hideKeyboard()
+        startActivity(Intent(this, AboutDocPulseActivity::class.java))
     }
 }
 

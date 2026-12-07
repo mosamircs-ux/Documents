@@ -1,27 +1,27 @@
-# Fossify Documents
+# DocPulse
 
-<img alt="Logo" src="graphics/icon.webp" width="120" />
+<img alt="DocPulse Logo" src="graphics/docpulse_icon_512.png" width="120" />
 
-<a href='https://play.google.com/store/apps/details?id=org.fossify.documents'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' height=80/></a> <a href="https://f-droid.org/packages/org.fossify.documents/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-en.svg" alt="Get it on F-Droid" height=80/></a> <a href="https://apt.izzysoft.de/fdroid/index/apk/org.fossify.documents"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height=80/></a>
+**DocPulse** (`com.docpulse.reader`) is a fast, modern Material 3 document reader, organizer, and editor for Android featuring an Indigo & Teal design and Google AdMob Adaptive Banner support.
 
-Fossify Documents is a private, offline document reader and organizer for Android.
+## Features
+- Supports **PDF, DOCX, plain text, Markdown, CSV, and HTML** documents.
+- Edit plain text, Markdown (with live preview & formatting toolbar), and CSV files directly on device.
+- Organize folders, search inside documents, filter by file type, sort, and bookmark favorites.
+- Switch cleanly between **System, Light, and Dark** DocPulse themes.
+- Google AdMob **Adaptive Banner** integration (automatic test IDs in `debug`, configurable live IDs via `gradle.properties` or environment variables in `release`).
 
-It supports PDF, DOCX, plain text, Markdown, CSV, and HTML documents. Text,
-Markdown, and CSV files can be edited, while DOCX files open in a clean mobile
-reading view and CSV files use a dedicated table viewer by default. Documents can
-be opened directly, organized through selected folders, searched, filtered, sorted,
-and marked as favorites.
+## Release Configuration
+1. Set your live AdMob IDs in `gradle.properties` (or env vars `ADMOB_APP_ID` / `ADMOB_BANNER_AD_UNIT_ID`).
+2. Configure release signing in `keystore.properties` (see `keystore.properties_sample`) or `SIGNING_*` environment variables.
+3. Build Google Play release App Bundle:
+   ```bash
+   ./gradlew bundleGplayRelease
+   ```
+   Or release APK:
+   ```bash
+   ./gradlew assembleGplayRelease
+   ```
 
-The app contains no ads or unnecessary permissions and integrates with Fossify's
-shared themes, custom fonts, and appearance settings.
-
-➡️ Explore more Fossify apps: https://www.fossify.org<br>
-➡️ Open-Source Code: https://www.github.com/FossifyOrg<br>
-➡️ Join the community on Reddit: https://www.reddit.com/r/Fossify<br>
-➡️ Connect on Telegram: https://t.me/Fossify
-
-<div align="center">
-<img alt="Documents home screen" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png" width="30%">
-<img alt="Folder browser" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png" width="30%">
-<img alt="Markdown document" src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_en-US.png" width="30%">
-</div>
+## License & Attribution
+DocPulse is a rebranded derivative based on **Fossify Documents** (`https://github.com/FossifyOrg/Documents`) and is distributed under the **GNU General Public License v3.0** (`LICENSE`).

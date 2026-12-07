@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Documents</string>
+    <string name="app_launcher_name">DocPulse</string>
     <string name="adjust_search_or_filters">Essayez une autre recherche ou un autre filtre.</string>
     <string name="all_documents">Tous les documents</string>
     <string name="clear_recent_documents">Oublier les fichiers récents</string>

@@ -36,8 +36,8 @@ internal fun DocumentKindIcon(kind: DocumentKind) {
     val iconSpec = kind.iconSpec()
 
     Surface(
-        modifier = Modifier.size(48.dp),
-        shape = RoundedCornerShape(8.dp),
+        modifier = Modifier.size(46.dp),
+        shape = RoundedCornerShape(14.dp),
         color = iconSpec.containerColor,
         contentColor = iconSpec.contentColor,
     ) {
@@ -61,10 +61,10 @@ internal fun DocumentKindIcon(kind: DocumentKind) {
 @Composable
 internal fun FolderIcon() {
     Surface(
-        modifier = Modifier.size(48.dp),
-        shape = RoundedCornerShape(8.dp),
-        color = SimpleTheme.colorScheme.primary.copy(alpha = primaryTintAlpha()),
-        contentColor = SimpleTheme.colorScheme.primary,
+        modifier = Modifier.size(46.dp),
+        shape = RoundedCornerShape(14.dp),
+        color = SimpleTheme.colorScheme.secondaryContainer,
+        contentColor = SimpleTheme.colorScheme.onSecondaryContainer,
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(

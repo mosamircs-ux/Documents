@@ -10,6 +10,7 @@ class Config(context: Context) : BaseConfig(context) {
         fun newInstance(context: Context) = Config(context)
 
         private const val DOCUMENT_VIEW_MODE = "document_view_mode"
+        private const val DOCPULSE_THEME_MODE = "docpulse_theme_mode"
         private const val DOCUMENTS = "documents"
         private const val DOCUMENT_FOLDERS = "document_folders"
         private const val EDITOR_TEXT_ZOOM = "editor_text_zoom"
@@ -81,4 +82,20 @@ class Config(context: Context) : BaseConfig(context) {
         }
 
     val showFileLocationsFlow = ::showFileLocations.asFlowNonNull()
+
+    var docPulseThemeMode: DocPulseThemeMode
+        get() = DocPulseThemeMode.entries.firstOrNull {
+            it.name == prefs.getString(DOCPULSE_THEME_MODE, null)
+        } ?: DocPulseThemeMode.SYSTEM
+        set(value) = prefs.edit {
+            putString(DOCPULSE_THEME_MODE, value.name)
+        }
+
+    val docPulseThemeModeFlow = ::docPulseThemeMode.asFlowNonNull(emitOnCollect = true)
+}
+
+enum class DocPulseThemeMode {
+    SYSTEM,
+    LIGHT,
+    DARK,
 }

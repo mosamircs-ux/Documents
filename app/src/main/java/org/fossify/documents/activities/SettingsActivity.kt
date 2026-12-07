@@ -12,7 +12,6 @@ import org.fossify.commons.compose.extensions.enableEdgeToEdgeSimple
 import org.fossify.commons.helpers.isTiramisuPlus
 import org.fossify.documents.extensions.config
 import org.fossify.documents.extensions.launchChangeAppLanguageIntent
-import org.fossify.documents.extensions.startCustomizationActivity
 import org.fossify.documents.ui.screens.SettingsScreen
 import org.fossify.documents.ui.theme.DocumentsAppThemeSurface
 import java.util.Locale
@@ -28,6 +27,8 @@ class SettingsActivity : BaseComposeActivity() {
         enableEdgeToEdgeSimple()
         setContent {
             DocumentsAppThemeSurface {
+                val themeMode by preferences.docPulseThemeModeFlow
+                    .collectAsStateWithLifecycle(preferences.docPulseThemeMode)
                 val wasUseEnglishToggledFlow by preferences.wasUseEnglishToggledFlow
                     .collectAsStateWithLifecycle(preferences.wasUseEnglishToggled)
                 val useEnglishFlow by preferences.useEnglishFlow
@@ -50,6 +51,8 @@ class SettingsActivity : BaseComposeActivity() {
                 }
 
                 SettingsScreen(
+                    themeMode = themeMode,
+                    onThemeModeChange = { preferences.docPulseThemeMode = it },
                     displayLanguage = displayLanguage,
                     isUseEnglishEnabled = isUseEnglishEnabled,
                     isUseEnglishChecked = useEnglishFlow,
@@ -75,8 +78,7 @@ class SettingsActivity : BaseComposeActivity() {
                     onShowFileLocationsChange = { checked ->
                         preferences.showFileLocations = checked
                     },
-                    customizeColors = ::startCustomizationActivity,
-                    goBack = ::finish
+                    goBack = ::finish,
                 )
             }
         }

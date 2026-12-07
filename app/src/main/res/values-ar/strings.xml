@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">المستندات</string>
+    <string name="app_launcher_name">DocPulse</string>
     <string name="adjust_search_or_filters">جرّب بحثًا أو تصفيةً مختلفة.</string>
     <string name="all_documents">كل المستندات</string>
     <string name="clear_recent_documents">امحُ المستندات الأخيرة</string>

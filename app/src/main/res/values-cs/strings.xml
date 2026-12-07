@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Dokumenty</string>
+    <string name="app_launcher_name">DocPulse</string>
     <string name="adjust_search_or_filters">Vyzkoušejte jiný dotaz nebo filtr.</string>
     <string name="all_documents">Všechny dokumenty</string>
     <string name="clear_recent_documents">Vymazat nedávné</string>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="zoom_in">放大</string>
     <string name="preview">预览</string>
@@ -35,7 +35,7 @@
     <string name="format_heading">标题</string>
     <string name="folder_unavailable">文件夹不可用</string>
     <string name="remove_from_documents">从文档中移除</string>
-    <string name="app_launcher_name">文档</string>
+    <string name="app_launcher_name">DocPulse</string>
     <string name="read_only">只读</string>
     <string name="retry">重试</string>
     <string name="folders">文件夹</string>
